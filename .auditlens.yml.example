@@ -1,0 +1,50 @@
+# AuditLens Configuration
+# Place this file in the root of your repository
+
+# Minimum entropy threshold for flagging high-entropy strings (default: 4.5)
+entropy_threshold: 4.5
+
+# Severity levels: critical, high, medium, low
+# Default severity for built-in patterns is defined in patterns.py
+
+# Custom regex patterns to add
+custom_patterns:
+  - name: "internal_api_key"
+    regex: "INTAPI-[A-Za-z0-9]{32}"
+    severity: "critical"
+    description: "Internal API key"
+  - name: "custom_token"
+    regex: "ctok_[A-Za-z0-9]{40}"
+    severity: "high"
+    description: "Custom service token"
+
+# Files and directories to exclude from scanning
+exclude:
+  files:
+    - "*.min.js"
+    - "*.map"
+    - "package-lock.json"
+    - "yarn.lock"
+    - "poetry.lock"
+  directories:
+    - "node_modules"
+    - "vendor"
+    - ".git"
+    - "dist"
+    - "build"
+    - "__pycache__"
+    - ".tox"
+    - "venv"
+    - ".venv"
+
+# Known false positives — commit:file:line hashes to skip
+# Generate these with: auditlens scan --format hashes
+allowlist:
+  - "abc123def456"  # Example hash — replace with actual finding hashes
+  # - "f7e8d9c0b1a2"
+
+# Override severity for specific patterns
+severity_overrides:
+  email_address: "low"
+  phone_number: "low"
+  jwt_token: "critical"

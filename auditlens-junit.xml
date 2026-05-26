@@ -1,0 +1,183 @@
+<?xml version="1.0" ?>
+<testsuites>
+  <testsuite name="AuditLens Security Scan" tests="26" failures="25" errors="0" skipped="0" time="0.01" timestamp="2026-05-26T09:37:02.420712+00:00">
+    <testcase name="scan_summary" classname="auditlens.summary" time="0.01">
+      <system-out>Scanned 6/6 commits. Found 25 issues. Summary: {'critical': 7, 'high': 11, 'medium': 2, 'low': 5}</system-out>
+    </testcase>
+    <testcase name="stripe_secret_key_840a8078_billing.py:3" classname="auditlens.payment" time="0">
+      <failure message="[CRITICAL] Stripe Secret Key (live)" type="critical">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 3
+Match: sk_live_abcdefghijklmnopqrstuvwx
+Remediation: Rotate the key at dashboard.stripe.com/apikeys. Use environment variables.</failure>
+    </testcase>
+    <testcase name="env_secret_line_840a8078_billing.py:3" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 3
+Match: STRIPE_SECRET_KEY = &quot;sk_live_abcdefghijklmnopqrstuvwx&quot;
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+    <testcase name="stripe_publishable_key_840a8078_billing.py:4" classname="auditlens.payment" time="0">
+      <failure message="[HIGH] Stripe Publishable Key (live)" type="high">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 4
+Match: pk_live_yzabcdefghijklmno12345678
+Remediation: Publishable keys are lower risk but should still use env vars.</failure>
+    </testcase>
+    <testcase name="env_secret_line_840a8078_billing.py:4" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 4
+Match: STRIPE_PUBLISHABLE_KEY = &quot;pk_live_yzabcdefghijklmno12345678&quot;
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+    <testcase name="phone_number_840a8078_billing.py:4" classname="auditlens.pii" time="0">
+      <failure message="[LOW] Phone Number (US format)" type="low">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 4
+Match: 12345678
+Remediation: Remove PII from code. Use placeholder numbers in test data.</failure>
+    </testcase>
+    <testcase name="email_address_840a8078_billing.py:5" classname="auditlens.pii" time="0">
+      <failure message="[LOW] Email Address" type="low">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 5
+Match: admin@company.com
+Remediation: Remove PII from code. Use placeholder emails in test data.</failure>
+    </testcase>
+    <testcase name="generic_secret_840a8078_billing.py:8" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Generic Secret / Password / Token Assignment" type="high">File: billing.py
+Commit: 840a80786edcd35b57e320441eacfb3bebebadc5
+Line: 8
+Match: api_key = STRIPE_SECRET_KEY
+Remediation: Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.).</failure>
+    </testcase>
+    <testcase name="rsa_private_key_d632bc8f_keys/rsa.pem:1" classname="auditlens.crypto" time="0">
+      <failure message="[CRITICAL] RSA Private Key" type="critical">File: keys/rsa.pem
+Commit: d632bc8f327dd7c281c10837ea283a720fbd4142
+Line: 1
+Match: -----BEGIN RSA PRIVATE KEY-----
+Remediation: Generate a new key pair. Remove private key from repo and add to .gitignore.</failure>
+    </testcase>
+    <testcase name="high_entropy_string_d632bc8f_keys/rsa.pem:2" classname="auditlens.entropy" time="0">
+      <failure message="[MEDIUM] High entropy string (entropy=5.079)" type="medium">File: keys/rsa.pem
+Commit: d632bc8f327dd7c281c10837ea283a720fbd4142
+Line: 2
+Match: MIIEpAIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF8PbnGcY5unA67hqxnfZECL4...
+Remediation: Review this string — it may be a hardcoded secret. Use environment variables.</failure>
+    </testcase>
+    <testcase name="high_entropy_string_d632bc8f_keys/rsa.pem:3" classname="auditlens.entropy" time="0">
+      <failure message="[MEDIUM] High entropy string (entropy=4.865)" type="medium">File: keys/rsa.pem
+Commit: d632bc8f327dd7c281c10837ea283a720fbd4142
+Line: 3
+Match: lWj03m62e8D3et80Hz0R3l7FoVDFP0G0RKqzN5Pn0JHKp6uAS6g8v9H0z0Q6...
+Remediation: Review this string — it may be a hardcoded secret. Use environment variables.</failure>
+    </testcase>
+    <testcase name="github_token_222613a7_app.py:3" classname="auditlens.vcs" time="0">
+      <failure message="[CRITICAL] GitHub Personal Access Token / OAuth / App token" type="critical">File: app.py
+Commit: 222613a7c82786bcc1ca3c586476b05dcdf6b3fa
+Line: 3
+Match: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij
+Remediation: Revoke the token at github.com/settings/tokens. Use short-lived tokens or GitHub Apps.</failure>
+    </testcase>
+    <testcase name="generic_secret_222613a7_app.py:3" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Generic Secret / Password / Token Assignment" type="high">File: app.py
+Commit: 222613a7c82786bcc1ca3c586476b05dcdf6b3fa
+Line: 3
+Match: TOKEN = &quot;ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij&quot;
+Remediation: Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.).</failure>
+    </testcase>
+    <testcase name="env_secret_line_222613a7_app.py:3" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: app.py
+Commit: 222613a7c82786bcc1ca3c586476b05dcdf6b3fa
+Line: 3
+Match: GITHUB_TOKEN = &quot;ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij&quot;
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+    <testcase name="database_url_04201b69_.env:1" classname="auditlens.database" time="0">
+      <failure message="[CRITICAL] Database Connection String" type="critical">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 1
+Match: postgres://admin:s3cretP@ss@db.example.com:5432/production
+Remediation: Use environment variables for database URLs. Rotate credentials.</failure>
+    </testcase>
+    <testcase name="database_url_variable_04201b69_.env:1" classname="auditlens.database" time="0">
+      <failure message="[CRITICAL] Database URL Environment Variable" type="critical">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 1
+Match: DATABASE_URL=postgres://admin:s3cretP@ss@db.example.com:5432/production
+Remediation: Move to environment variables. Never commit .env files.</failure>
+    </testcase>
+    <testcase name="email_address_04201b69_.env:1" classname="auditlens.pii" time="0">
+      <failure message="[LOW] Email Address" type="low">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 1
+Match: ss@db.example.com
+Remediation: Remove PII from code. Use placeholder emails in test data.</failure>
+    </testcase>
+    <testcase name="env_secret_line_04201b69_.env:2" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 2
+Match: SECRET_KEY=supersecretkey123456789
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+    <testcase name="phone_number_04201b69_.env:2" classname="auditlens.pii" time="0">
+      <failure message="[LOW] Phone Number (US format)" type="low">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 2
+Match: 12345678
+Remediation: Remove PII from code. Use placeholder numbers in test data.</failure>
+    </testcase>
+    <testcase name="generic_secret_04201b69_.env:3" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Generic Secret / Password / Token Assignment" type="high">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 3
+Match: TOKEN=myapitoken1234567890abcdef
+Remediation: Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.).</failure>
+    </testcase>
+    <testcase name="env_secret_line_04201b69_.env:3" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 3
+Match: API_TOKEN=myapitoken1234567890abcdef
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+    <testcase name="phone_number_04201b69_.env:3" classname="auditlens.pii" time="0">
+      <failure message="[LOW] Phone Number (US format)" type="low">File: .env
+Commit: 04201b69b8dbe697702a7bc7e8cd6cf696007532
+Line: 3
+Match: 12345678
+Remediation: Remove PII from code. Use placeholder numbers in test data.</failure>
+    </testcase>
+    <testcase name="aws_access_key_4cc961d7_config.py:1" classname="auditlens.cloud" time="0">
+      <failure message="[CRITICAL] AWS Access Key ID" type="critical">File: config.py
+Commit: 4cc961d7f28d4986247af40b93c7580d17cf3cc2
+Line: 1
+Match: AKIAIOSFODNN7EXAMPLE
+Remediation: Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager.</failure>
+    </testcase>
+    <testcase name="aws_secret_key_4cc961d7_config.py:2" classname="auditlens.cloud" time="0">
+      <failure message="[CRITICAL] AWS Secret Access Key" type="critical">File: config.py
+Commit: 4cc961d7f28d4986247af40b93c7580d17cf3cc2
+Line: 2
+Match: AWS_SECRET_ACCESS_KEY = &quot;wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY&quot;
+Remediation: Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager.</failure>
+    </testcase>
+    <testcase name="generic_secret_4cc961d7_config.py:2" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Generic Secret / Password / Token Assignment" type="high">File: config.py
+Commit: 4cc961d7f28d4986247af40b93c7580d17cf3cc2
+Line: 2
+Match: ACCESS_KEY = &quot;wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY&quot;
+Remediation: Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.).</failure>
+    </testcase>
+    <testcase name="env_secret_line_4cc961d7_config.py:2" classname="auditlens.env" time="0">
+      <failure message="[HIGH] Secret-like .env Variable" type="high">File: config.py
+Commit: 4cc961d7f28d4986247af40b93c7580d17cf3cc2
+Line: 2
+Match: AWS_SECRET_ACCESS_KEY = &quot;wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY&quot;
+Remediation: Add .env to .gitignore. Use .env.example with placeholder values.</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

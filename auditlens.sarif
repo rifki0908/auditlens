@@ -1,0 +1,1037 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "AuditLens",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/rifki0908/auditlens",
+          "rules": [
+            {
+              "id": "stripe_secret_key",
+              "shortDescription": {
+                "text": "Stripe Secret Key (live)"
+              },
+              "fullDescription": {
+                "text": "Stripe Secret Key (live)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Rotate the key at dashboard.stripe.com/apikeys. Use environment variables.",
+                "markdown": "**Stripe Secret Key (live)**\n\nRotate the key at dashboard.stripe.com/apikeys. Use environment variables."
+              },
+              "properties": {
+                "category": "payment",
+                "severity": "critical",
+                "tags": [
+                  "payment",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "env_secret_line",
+              "shortDescription": {
+                "text": "Secret-like .env Variable"
+              },
+              "fullDescription": {
+                "text": "Secret-like .env Variable"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Add .env to .gitignore. Use .env.example with placeholder values.",
+                "markdown": "**Secret-like .env Variable**\n\nAdd .env to .gitignore. Use .env.example with placeholder values."
+              },
+              "properties": {
+                "category": "env",
+                "severity": "high",
+                "tags": [
+                  "env",
+                  "high"
+                ]
+              }
+            },
+            {
+              "id": "stripe_publishable_key",
+              "shortDescription": {
+                "text": "Stripe Publishable Key (live)"
+              },
+              "fullDescription": {
+                "text": "Stripe Publishable Key (live)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Publishable keys are lower risk but should still use env vars.",
+                "markdown": "**Stripe Publishable Key (live)**\n\nPublishable keys are lower risk but should still use env vars."
+              },
+              "properties": {
+                "category": "payment",
+                "severity": "high",
+                "tags": [
+                  "payment",
+                  "high"
+                ]
+              }
+            },
+            {
+              "id": "phone_number",
+              "shortDescription": {
+                "text": "Phone Number (US format)"
+              },
+              "fullDescription": {
+                "text": "Phone Number (US format)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "text": "Remove PII from code. Use placeholder numbers in test data.",
+                "markdown": "**Phone Number (US format)**\n\nRemove PII from code. Use placeholder numbers in test data."
+              },
+              "properties": {
+                "category": "pii",
+                "severity": "low",
+                "tags": [
+                  "pii",
+                  "low"
+                ]
+              }
+            },
+            {
+              "id": "email_address",
+              "shortDescription": {
+                "text": "Email Address"
+              },
+              "fullDescription": {
+                "text": "Email Address"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "text": "Remove PII from code. Use placeholder emails in test data.",
+                "markdown": "**Email Address**\n\nRemove PII from code. Use placeholder emails in test data."
+              },
+              "properties": {
+                "category": "pii",
+                "severity": "low",
+                "tags": [
+                  "pii",
+                  "low"
+                ]
+              }
+            },
+            {
+              "id": "generic_secret",
+              "shortDescription": {
+                "text": "Generic Secret / Password / Token Assignment"
+              },
+              "fullDescription": {
+                "text": "Generic Secret / Password / Token Assignment"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.).",
+                "markdown": "**Generic Secret / Password / Token Assignment**\n\nMove secrets to environment variables or a secret manager (Vault, AWS SSM, etc.)."
+              },
+              "properties": {
+                "category": "env",
+                "severity": "high",
+                "tags": [
+                  "env",
+                  "high"
+                ]
+              }
+            },
+            {
+              "id": "rsa_private_key",
+              "shortDescription": {
+                "text": "RSA Private Key"
+              },
+              "fullDescription": {
+                "text": "RSA Private Key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Generate a new key pair. Remove private key from repo and add to .gitignore.",
+                "markdown": "**RSA Private Key**\n\nGenerate a new key pair. Remove private key from repo and add to .gitignore."
+              },
+              "properties": {
+                "category": "crypto",
+                "severity": "critical",
+                "tags": [
+                  "crypto",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "high_entropy_string",
+              "shortDescription": {
+                "text": "High entropy string (entropy=5.079)"
+              },
+              "fullDescription": {
+                "text": "High entropy string (entropy=5.079)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "Review this string — it may be a hardcoded secret. Use environment variables.",
+                "markdown": "**High entropy string (entropy=5.079)**\n\nReview this string — it may be a hardcoded secret. Use environment variables."
+              },
+              "properties": {
+                "category": "entropy",
+                "severity": "medium",
+                "tags": [
+                  "entropy",
+                  "medium"
+                ]
+              }
+            },
+            {
+              "id": "github_token",
+              "shortDescription": {
+                "text": "GitHub Personal Access Token / OAuth / App token"
+              },
+              "fullDescription": {
+                "text": "GitHub Personal Access Token / OAuth / App token"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Revoke the token at github.com/settings/tokens. Use short-lived tokens or GitHub Apps.",
+                "markdown": "**GitHub Personal Access Token / OAuth / App token**\n\nRevoke the token at github.com/settings/tokens. Use short-lived tokens or GitHub Apps."
+              },
+              "properties": {
+                "category": "vcs",
+                "severity": "critical",
+                "tags": [
+                  "vcs",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "database_url",
+              "shortDescription": {
+                "text": "Database Connection String"
+              },
+              "fullDescription": {
+                "text": "Database Connection String"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Use environment variables for database URLs. Rotate credentials.",
+                "markdown": "**Database Connection String**\n\nUse environment variables for database URLs. Rotate credentials."
+              },
+              "properties": {
+                "category": "database",
+                "severity": "critical",
+                "tags": [
+                  "database",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "database_url_variable",
+              "shortDescription": {
+                "text": "Database URL Environment Variable"
+              },
+              "fullDescription": {
+                "text": "Database URL Environment Variable"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Move to environment variables. Never commit .env files.",
+                "markdown": "**Database URL Environment Variable**\n\nMove to environment variables. Never commit .env files."
+              },
+              "properties": {
+                "category": "database",
+                "severity": "critical",
+                "tags": [
+                  "database",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "aws_access_key",
+              "shortDescription": {
+                "text": "AWS Access Key ID"
+              },
+              "fullDescription": {
+                "text": "AWS Access Key ID"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager.",
+                "markdown": "**AWS Access Key ID**\n\nRotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager."
+              },
+              "properties": {
+                "category": "cloud",
+                "severity": "critical",
+                "tags": [
+                  "cloud",
+                  "critical"
+                ]
+              }
+            },
+            {
+              "id": "aws_secret_key",
+              "shortDescription": {
+                "text": "AWS Secret Access Key"
+              },
+              "fullDescription": {
+                "text": "AWS Secret Access Key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager.",
+                "markdown": "**AWS Secret Access Key**\n\nRotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager."
+              },
+              "properties": {
+                "category": "cloud",
+                "severity": "critical",
+                "tags": [
+                  "cloud",
+                  "critical"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "stripe_secret_key",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] Stripe Secret Key (live): sk_live_abcdefghijklmnopqrstuvwx"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "45b214050d87"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Rotate the key at dashboard.stripe.com/apikeys. Use environment variables."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: STRIPE_SECRET_KEY = \"sk_live_abcdefghijklmnopqrstuvwx\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "6fa26e46e2f0"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        },
+        {
+          "ruleId": "stripe_publishable_key",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Stripe Publishable Key (live): pk_live_yzabcdefghijklmno12345678"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "46471272ed68"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Publishable keys are lower risk but should still use env vars."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: STRIPE_PUBLISHABLE_KEY = \"pk_live_yzabcdefghijklmno12345678\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "d04c5417fa45"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        },
+        {
+          "ruleId": "phone_number",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Phone Number (US format): 12345678"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "6e48e21e4236"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Remove PII from code. Use placeholder numbers in test data."
+          }
+        },
+        {
+          "ruleId": "email_address",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Email Address: admin@company.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "27684589963c"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Remove PII from code. Use placeholder emails in test data."
+          }
+        },
+        {
+          "ruleId": "generic_secret",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Generic Secret / Password / Token Assignment: api_key = STRIPE_SECRET_KEY"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "6e336af578aa"
+          },
+          "properties": {
+            "commit": "840a80786edcd35b57e320441eacfb3bebebadc5",
+            "author": "Test User <test@example.com>",
+            "remediation": "Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.)."
+          }
+        },
+        {
+          "ruleId": "rsa_private_key",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] RSA Private Key: -----BEGIN RSA PRIVATE KEY-----"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/rsa.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "93fe185a98b3"
+          },
+          "properties": {
+            "commit": "d632bc8f327dd7c281c10837ea283a720fbd4142",
+            "author": "Test User <test@example.com>",
+            "remediation": "Generate a new key pair. Remove private key from repo and add to .gitignore."
+          }
+        },
+        {
+          "ruleId": "high_entropy_string",
+          "level": "warning",
+          "message": {
+            "text": "[MEDIUM] High entropy string (entropy=5.079): MIIEpAIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF8PbnGcY5unA67hqxnfZECL4..."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/rsa.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "d4608d878ad2"
+          },
+          "properties": {
+            "commit": "d632bc8f327dd7c281c10837ea283a720fbd4142",
+            "author": "Test User <test@example.com>",
+            "remediation": "Review this string — it may be a hardcoded secret. Use environment variables."
+          }
+        },
+        {
+          "ruleId": "high_entropy_string",
+          "level": "warning",
+          "message": {
+            "text": "[MEDIUM] High entropy string (entropy=4.865): lWj03m62e8D3et80Hz0R3l7FoVDFP0G0RKqzN5Pn0JHKp6uAS6g8v9H0z0Q6..."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/rsa.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "348891536b11"
+          },
+          "properties": {
+            "commit": "d632bc8f327dd7c281c10837ea283a720fbd4142",
+            "author": "Test User <test@example.com>",
+            "remediation": "Review this string — it may be a hardcoded secret. Use environment variables."
+          }
+        },
+        {
+          "ruleId": "github_token",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] GitHub Personal Access Token / OAuth / App token: ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "92553cf9782b"
+          },
+          "properties": {
+            "commit": "222613a7c82786bcc1ca3c586476b05dcdf6b3fa",
+            "author": "Test User <test@example.com>",
+            "remediation": "Revoke the token at github.com/settings/tokens. Use short-lived tokens or GitHub Apps."
+          }
+        },
+        {
+          "ruleId": "generic_secret",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Generic Secret / Password / Token Assignment: TOKEN = \"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "f0b74f6e6772"
+          },
+          "properties": {
+            "commit": "222613a7c82786bcc1ca3c586476b05dcdf6b3fa",
+            "author": "Test User <test@example.com>",
+            "remediation": "Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.)."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: GITHUB_TOKEN = \"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "e43aefb1faa3"
+          },
+          "properties": {
+            "commit": "222613a7c82786bcc1ca3c586476b05dcdf6b3fa",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        },
+        {
+          "ruleId": "database_url",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] Database Connection String: postgres://admin:s3cretP@ss@db.example.com:5432/production"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "4b01d6e652b3"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Use environment variables for database URLs. Rotate credentials."
+          }
+        },
+        {
+          "ruleId": "database_url_variable",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] Database URL Environment Variable: DATABASE_URL=postgres://admin:s3cretP@ss@db.example.com:5432/production"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "8f2d9cc38abd"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Move to environment variables. Never commit .env files."
+          }
+        },
+        {
+          "ruleId": "email_address",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Email Address: ss@db.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "610e20c46b6f"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Remove PII from code. Use placeholder emails in test data."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: SECRET_KEY=supersecretkey123456789"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "d4c1439569d3"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        },
+        {
+          "ruleId": "phone_number",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Phone Number (US format): 12345678"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "e81edf8511ce"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Remove PII from code. Use placeholder numbers in test data."
+          }
+        },
+        {
+          "ruleId": "generic_secret",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Generic Secret / Password / Token Assignment: TOKEN=myapitoken1234567890abcdef"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "4fb67de35ed8"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.)."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: API_TOKEN=myapitoken1234567890abcdef"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "14ade12b4dc2"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        },
+        {
+          "ruleId": "phone_number",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Phone Number (US format): 12345678"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "eec2abd45bae"
+          },
+          "properties": {
+            "commit": "04201b69b8dbe697702a7bc7e8cd6cf696007532",
+            "author": "Test User <test@example.com>",
+            "remediation": "Remove PII from code. Use placeholder numbers in test data."
+          }
+        },
+        {
+          "ruleId": "aws_access_key",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] AWS Access Key ID: AKIAIOSFODNN7EXAMPLE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "79bd212696c5"
+          },
+          "properties": {
+            "commit": "4cc961d7f28d4986247af40b93c7580d17cf3cc2",
+            "author": "Test User <test@example.com>",
+            "remediation": "Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager."
+          }
+        },
+        {
+          "ruleId": "aws_secret_key",
+          "level": "error",
+          "message": {
+            "text": "[CRITICAL] AWS Secret Access Key: AWS_SECRET_ACCESS_KEY = \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "baa65caa6fd4"
+          },
+          "properties": {
+            "commit": "4cc961d7f28d4986247af40b93c7580d17cf3cc2",
+            "author": "Test User <test@example.com>",
+            "remediation": "Rotate the key immediately in AWS IAM console. Use environment variables or AWS Secrets Manager."
+          }
+        },
+        {
+          "ruleId": "generic_secret",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Generic Secret / Password / Token Assignment: ACCESS_KEY = \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "0850947cdec3"
+          },
+          "properties": {
+            "commit": "4cc961d7f28d4986247af40b93c7580d17cf3cc2",
+            "author": "Test User <test@example.com>",
+            "remediation": "Move secrets to environment variables or a secret manager (Vault, AWS SSM, etc.)."
+          }
+        },
+        {
+          "ruleId": "env_secret_line",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Secret-like .env Variable: AWS_SECRET_ACCESS_KEY = \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "auditlens/findingHash": "2f7e17a3b473"
+          },
+          "properties": {
+            "commit": "4cc961d7f28d4986247af40b93c7580d17cf3cc2",
+            "author": "Test User <test@example.com>",
+            "remediation": "Add .env to .gitignore. Use .env.example with placeholder values."
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ]
+    }
+  ]
+}
